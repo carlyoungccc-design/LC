@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L/C审核核查Checklist</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei',Arial,sans-serif;background:#f5f0ea;color:#2c2c2c;font-size:14px}
+.header{background:linear-gradient(135deg,#2c1a00,#3d1a00);color:#fff;padding:24px 32px}
+.header h1{font-size:22px;color:#f5c842;font-weight:900}
+.header p{font-size:13px;color:#e8c88a;margin-top:6px}
+.container{max-width:900px;margin:20px auto;padding:0 16px}
+.section{background:#fff;border-radius:10px;margin-bottom:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.07)}
+.sec-head{background:#2c1a00;color:#f5c842;padding:12px 20px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec-body{padding:16px 20px}
+.item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #f0e8dc}
+.item:last-child{border-bottom:none}
+.checkbox{width:20px;height:20px;border:2px solid #c8651a;border-radius:4px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.checkbox.checked{background:#c8651a}
+.checkbox.checked::after{content:'✓';color:#fff;font-size:13px;font-weight:700}
+.item-content{flex:1}
+.item-title{font-size:13px;font-weight:600;color:#2c1a00;margin-bottom:3px}
+.item-desc{font-size:12px;color:#666;line-height:1.6}
+.risk{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:4px}
+.risk.high{background:#fff0f0;color:#e53e3e}
+.risk.med{background:#fffbf0;color:#d69e2e}
+.risk.low{background:#f0fff4;color:#38a169}
+.warn-box{background:#fff5f5;border-left:4px solid #e53e3e;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px;color:#c53030}
+.warn-box strong{display:block;margin-bottom:4px}
+.tip-box{background:#f0fff4;border-left:4px solid #38a169;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px;color:#276749}
+.progress-bar{background:#f0e8dc;border-radius:8px;height:12px;margin:12px 0;overflow:hidden}
+.progress-fill{height:100%;background:#c8651a;border-radius:8px;transition:width .3s}
+.progress-text{font-size:12px;color:#c8651a;font-weight:700;text-align:right}
+.summary{background:#fffbf0;border:2px solid #f5c842;border-radius:10px;padding:16px 20px;margin-top:16px;text-align:center}
+.summary .score{font-size:36px;font-weight:900;color:#c8651a}
+.summary .label{font-size:13px;color:#8b5a00;margin-top:4px}
+.btn{background:#c8651a;color:#fff;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;margin:4px}
+.btn:hover{background:#a0521a}
+.btn-reset{background:#666}
+.btn-reset:hover{background:#444}
+.footer{text-align:center;padding:16px;font-size:11px;color:#999;margin-top:8px}
+@media print{
+  body{background:#fff}
+  .section{box-shadow:none;border:1px solid #ddd}
+  .btn{display:none}
+  .header{background:#2c1a00 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>L/C 信用证审核核查 Checklist</h1>
+  <p>第17章配套工具 · 收到L/C后逐项核查，发现不符点立即要求修改（Amendment）</p>
+</div>
+<div class="container">
+
+  <div style="background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,0.07)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:13px;font-weight:700;color:#2c1a00">审核进度</span>
+      <span class="progress-text" id="progressText">0 / 28 项</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn" onclick="checkAll()">全部勾选</button>
+      <button class="btn btn-reset" onclick="resetAll()">重置</button>
+      <button class="btn" onclick="window.print()">打印PDF</button>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>⚠ 核心原则：收到L/C后48小时内完成全部审核</strong>
+    发现任何不符点，立即书面通知买家要求修改（Amendment）。不要等到出货前才发现问题——修改L/C需要时间，可能影响装船日期。
+  </div>
+
+  <div class="section">
+    <div class="sec-head">📋 第一部分：基本信息核查（8项）</div>
+    <div class="sec-body">
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">1. L/C类型确认</div>
+          <div class="item-desc">必须是"不可撤销信用证"（Irrevocable L/C）。可撤销信用证对出口商无保障，坚决拒绝。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">2. 即期 vs 远期</div>
+          <div class="item-desc">确认是即期信用证（At Sight）还是远期（Usance）。坚持即期，远期意味着你要垫资等待30-90天。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">3. 开证行信用等级</div>
+          <div class="item-desc">确认开证行是否为摩洛哥知名银行：Attijariwafa Bank、Banque Populaire（BCP）、BMCE Bank、CIH Bank。陌生小银行需要额外核查。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">4. L/C金额与合同一致</div>
+          <div class="item-desc">L/C金额是否与合同总价完全一致？注意货币单位（USD/EUR）。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">5. 受益人信息正确</div>
+          <div class="item-desc">受益人（Beneficiary）名称、地址、银行账号是否与你公司信息完全一致？任何拼写错误都是不符点。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">6. 申请人信息核实</div>
+          <div class="item-desc">申请人（Applicant）是否与合同买方一致？确认ICE号码是否在L/C中体现。</div>
+          <span class="risk med">中风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">7. 通知行确认</div>
+          <div class="item-desc">通知行（Advising Bank）是否为你在中国的开户银行或其代理行？如不是，需要联系你的银行确认是否可以处理。</div>
+          <span class="risk low">低风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">8. L/C是否需要保兑</div>
+          <div class="item-desc">如果开证行信用不佳，可要求通知行加保兑（Confirmed L/C），费用约0.1-0.3%，但安全性大幅提升。</div>
+          <span class="risk low">低风险项</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">📅 第二部分：日期条款核查（5项）</div>
+    <div class="sec-body">
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">9. 最晚装船日期（Latest Shipment Date）</div>
+          <div class="item-desc">是否留有足够的生产和备货时间？从今天到最晚装船日期，至少需要多少天？（通常需要15-30天生产+7天备货）</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">10. L/C有效期（Expiry Date）</div>
+          <div class="item-desc">L/C到期时间是否在装船后留有足够的单据提交时间？通常需要装船后21天内提交单据，L/C有效期应在此之后。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">11. 单据提交期限</div>
+          <div class="item-desc">L/C通常规定装船后X天内提交单据（UCP600默认21天）。确认这个时间是否足够你准备和邮寄所有单据。</div>
+          <span class="risk med">中风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">12. 有效期地点</div>
+          <div class="item-desc">L/C有效期地点（Expiry Place）是否在中国？如果在摩洛哥，单据邮寄时间可能导致超期。</div>
+          <span class="risk med">中风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">13. 日期格式</div>
+          <div class="item-desc">L/C中所有日期是否清晰？摩洛哥使用欧式日期格式（DD/MM/YYYY），确认你的单据日期格式与L/C要求一致。</div>
+          <span class="risk low">低风险项</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">🚢 第三部分：装运条款核查（5项）</div>
+    <div class="sec-body">
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">14. 装运港（Port of Loading）</div>
+          <div class="item-desc">装运港是否与你实际出货的港口一致？（上海CNSHA / 宁波CNNGB / 广州CNGZU / 深圳CNSZX）</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">15. 目的港（Port of Discharge）</div>
+          <div class="item-desc">目的港是否正确？卡萨布兰卡（MACAS）或丹吉尔（MATAN）。注意拼写，任何差异都是不符点。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">16. 分批装运（Partial Shipment）</div>
+          <div class="item-desc">是否允许分批装运（Allowed/Prohibited）？如果货物较多需要分批出货，必须确认L/C允许。</div>
+          <span class="risk med">中风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">17. 转运（Transhipment）</div>
+          <div class="item-desc">是否允许转运？中国到摩洛哥通常需要在欧洲港口（如阿尔赫西拉斯）转运，必须确认L/C允许转运。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">18. 贸易术语（Incoterms）</div>
+          <div class="item-desc">L/C中的贸易术语是否与合同一致？（CIF/FOB/CFR）注意INCOTERMS版本（2010/2020）。</div>
+          <span class="risk med">中风险项</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">📄 第四部分：单据要求核查（7项）</div>
+    <div class="sec-body">
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">19. 单据清单完整性</div>
+          <div class="item-desc">L/C要求的所有单据，你是否都能提供？逐一核对：商业发票、装箱单、提单、原产地证、COC证书、检验报告等。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">20. 商业发票要求</div>
+          <div class="item-desc">发票份数（通常3份）、语言（法语/英语）、是否需要签字盖章、货物描述是否与L/C完全一致（包括HS编码）。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">21. 提单要求</div>
+          <div class="item-desc">提单类型（全套正本/副本数量）、收货人（To Order / To Buyer）、通知方（Notify Party）、是否需要"Freight Prepaid"字样。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">22. 原产地证书</div>
+          <div class="item-desc">是否需要Form A（普惠制）或一般原产地证？由哪个机构签发（中国贸促会/商检局）？</div>
+          <span class="risk med">中风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">23. COC合格证明</div>
+          <div class="item-desc">如产品需要COC认证，L/C是否要求提供？COC证书是否已申请？申请周期2-4周，需提前安排。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">24. 检验证书</div>
+          <div class="item-desc">是否要求第三方检验报告（SGS/BV/Intertek）？检验机构是否与合同约定一致？</div>
+          <span class="risk med">中风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">25. 保险单要求</div>
+          <div class="item-desc">CIF条款下需提供保险单。保险金额（通常CIF价×110%）、险别（All Risks）、被保险人是否正确。</div>
+          <span class="risk med">中风险项</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">⚠️ 第五部分：特殊条款核查（3项）</div>
+    <div class="sec-body">
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">26. 软条款识别</div>
+          <div class="item-desc">警惕"软条款"（Soft Clause）：如"检验证书由买方指定人员签发"、"装船通知须经买方确认"等——这些条款让买方可以随时拒绝付款，必须要求删除。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">27. 特殊附加条款</div>
+          <div class="item-desc">L/C是否有附加条款（Additional Conditions）？逐条阅读，确认每一条都能满足。任何无法满足的条款立即要求修改。</div>
+          <span class="risk high">高风险项</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="checkbox" onclick="toggle(this)"></div>
+        <div class="item-content">
+          <div class="item-title">28. 不符点处理条款</div>
+          <div class="item-desc">L/C是否规定不符点处理方式？了解如果出现不符点，银行的处理流程和时间。</div>
+          <span class="risk low">低风险项</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary" id="summary">
+    <div class="score" id="scoreNum">0/28</div>
+    <div class="label">已完成核查项目</div>
+    <div id="summaryMsg" style="margin-top:8px;font-size:13px;color:#8b5a00"></div>
+  </div>
+
+  <div class="tip-box">
+    <strong>✔ 发现不符点后的处理流程：</strong>
+    ①立即书面通知买家（WhatsApp+邮件双渠道）→ ②买家联系开证行申请修改（Amendment）→ ③收到修改通知书后再次核查 → ④确认无误后安排生产出货。修改L/C通常需要3-7个工作日，提前发现可以避免影响装船日期。
+  </div>
+
+</div>
+<div class="footer">摩洛哥外贸课程配套工具包 · 第17章 · L/C审核核查Checklist</div>
+
+<script>
+let checked = 0;
+const total = 28;
+function toggle(el){
+  el.classList.toggle('checked');
+  checked = document.querySelectorAll('.checkbox.checked').length;
+  document.getElementById('progressFill').style.width = (checked/total*100)+'%';
+  document.getElementById('progressText').textContent = checked+' / '+total+' 项';
+  document.getElementById('scoreNum').textContent = checked+'/'+total;
+  const msg = document.getElementById('summaryMsg');
+  if(checked===total) msg.textContent='✅ 全部核查完成，可以安排出货';
+  else if(checked>=20) msg.textContent='⚡ 还有'+(total-checked)+'项待核查';
+  else msg.textContent='请继续逐项核查，发现问题立即处理';
+}
+function checkAll(){
+  document.querySelectorAll('.checkbox').forEach(el=>el.classList.add('checked'));
+  checked=total;
+  document.getElementById('progressFill').style.width='100%';
+  document.getElementById('progressText').textContent=total+' / '+total+' 项';
+  document.getElementById('scoreNum').textContent=total+'/'+total;
+  document.getElementById('summaryMsg').textContent='✅ 全部核查完成，可以安排出货';
+}
+function resetAll(){
+  document.querySelectorAll('.checkbox').forEach(el=>el.classList.remove('checked'));
+  checked=0;
+  document.getElementById('progressFill').style.width='0%';
+  document.getElementById('progressText').textContent='0 / '+total+' 项';
+  document.getElementById('scoreNum').textContent='0/'+total;
+  document.getElementById('summaryMsg').textContent='';
+}
+</script>
+</body>
+</html>
